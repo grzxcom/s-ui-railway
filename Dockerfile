@@ -9,8 +9,8 @@ RUN curl -L https://github.com/alireza0/s-ui/releases/download/v1.5.5/s-ui-linux
     -o s-ui.tar.gz && \
     tar -xzf s-ui.tar.gz && \
     rm s-ui.tar.gz && \
-    chmod +x s-ui
+    chmod 755 s-ui
 
 EXPOSE 2095 2096 443
 
-CMD ["./s-ui"]
+CMD ["/app/s-ui"]
