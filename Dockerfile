@@ -1,6 +1,6 @@
 FROM alpine:latest
 
-RUN apk add --no-cache curl tar
+RUN apk add --no-cache curl tar file
 
 WORKDIR /app
 
@@ -9,7 +9,9 @@ RUN curl -L https://github.com/alireza0/s-ui/releases/download/v1.5.5/s-ui-linux
     -o s-ui.tar.gz && \
     tar -xzf s-ui.tar.gz && \
     rm s-ui.tar.gz && \
-    chmod 755 s-ui
+    chmod 755 s-ui && \
+    ls -la s-ui && \
+    file s-ui
 
 EXPOSE 2095 2096 443
 
