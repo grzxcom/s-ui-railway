@@ -16,4 +16,9 @@ WORKDIR /app/s-ui
 
 EXPOSE 2095 2096 443
 
-CMD ["sh", "-c", "./sui"]
+# Health check for web server on port 2095
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:2095/ || exit 1
+
+CMD ["./sui", "run"]
+
