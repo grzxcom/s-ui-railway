@@ -16,9 +16,10 @@ WORKDIR /app/s-ui
 
 EXPOSE 2095 2096 443
 
-# Health check for web server on port 2095
+# Health check for web panel at /app/ (redirects to /app/login when no session)
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD curl -f http://localhost:2095/ || exit 1
+    CMD wget -q -O- http://localhost:2095/app/ > /dev/null 2>&1 || exit 1
 
-CMD ["./sui", "run"]
+# Run the s-ui binary directly
+CMD ["/bin/sh", "-c", "./sui"]
 
